@@ -6,9 +6,10 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from importlib.metadata import PackageNotFoundError
 from openpyxl import Workbook
 from PIL import Image
-from g3_pipeline.new_dataset import ExcelPipeline, InputError
+from g3_pipeline.new_dataset import ExcelPipeline, InputError, dependency_versions
 from g3_pipeline.pipeline import Pipeline
 
 
@@ -28,6 +29,16 @@ def fixture(root, extra=False, edges=True):
 
 
 class ExcelInputTests(unittest.TestCase):
+    def test_opencv_dependency_variants(self):
+        def lookup(name):
+            if name=='opencv-python': raise PackageNotFoundError(name)
+            return '1.0'
+        with patch('g3_pipeline.new_dataset.version',side_effect=lookup):
+            dependencies=dependency_versions()
+        self.assertEqual(dependencies['opencv-python-headless'],'1.0')
+        self.assertNotIn('opencv-python',dependencies)
+        with patch('g3_pipeline.new_dataset.version',return_value='2.0'):
+            self.assertEqual(dependency_versions()['opencv-python'],'2.0')
     # Create an isolated dataset directory for each test.
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory(); self.root=Path(self.tmp.name)

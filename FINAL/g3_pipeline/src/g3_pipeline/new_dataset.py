@@ -2,7 +2,7 @@
 import csv
 import sys
 from dataclasses import asdict
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 import itertools
 import json
 import re
@@ -19,6 +19,16 @@ class InputError(ValueError):
     def __init__(self, code, message):
         super().__init__(message)
         self.code = code
+
+
+def dependency_versions():
+    names=['numpy','scipy','scikit-learn','scikit-image','Pillow','openpyxl','threadpoolctl','matplotlib']
+    dependencies={name:version(name) for name in names}
+    try:
+        dependencies['opencv-python']=version('opencv-python')
+    except PackageNotFoundError:
+        dependencies['opencv-python-headless']=version('opencv-python-headless')
+    return dependencies
 
 
 # Read a standard sheet and validate its required, unique headers.
@@ -186,7 +196,7 @@ def export_analysis(p, result, output):
     from correct import Config, PARAMS
     source_dir=Path(__file__).resolve().parent
     sources=[source_dir/'pipeline.py', source_dir/'new_dataset.py', *sorted((source_dir/'vendor').rglob('*.py'))]
-    provenance=dict(application_id=p.app,dataset_root=str(p.root),workbook=str(p.workbook),screenshots_root=str(p.data),source_format=p.source_format,input_sha256=p.input_hashes,source_sha256={str(f.relative_to(source_dir)):digest(f) for f in sources},python=sys.version,dependencies={name:version(name) for name in ['numpy','scipy','scikit-learn','scikit-image','opencv-python','Pillow','openpyxl','threadpoolctl','matplotlib']},extractor_config=asdict(Config()),gradient_correction=PARAMS,scoring=dict(tau=10,edge='M1',layout_grid=[4,8],navigation_weight=0.3,role_weight=0.2))
+    provenance=dict(application_id=p.app,dataset_root=str(p.root),workbook=str(p.workbook),screenshots_root=str(p.data),source_format=p.source_format,input_sha256=p.input_hashes,source_sha256={str(f.relative_to(source_dir)):digest(f) for f in sources},python=sys.version,dependencies=dependency_versions(),extractor_config=asdict(Config()),gradient_correction=PARAMS,scoring=dict(tau=10,edge='M1',layout_grid=[4,8],navigation_weight=0.3,role_weight=0.2))
     result['provenance']=provenance
     normalized=dict(provenance=provenance,flows=list(p.flows.values()),screens=list(p.screens.values()),navigation=p.navigation,warnings=p.provenance_warnings)
     validation=dict(status='valid',screens=len(p.screens),flows=len(p.flows),navigation_edges=len(p.navigation),warnings=p.provenance_warnings,provenance=provenance)
