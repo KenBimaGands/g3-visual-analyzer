@@ -1,0 +1,51 @@
+/* Shared interface tokens; the palette retains the project's Figma direction. */
+:root {
+  --g3-bg: #f5f7fb; --g3-surface: #ffffff; --g3-ink: #18253a;
+  --g3-muted: #526174; --g3-line: #dce5f0; --g3-primary: #0054b5;
+  --g3-primary-hover: #003e87; --g3-primary-soft: #eaf3ff;
+  --g3-radius: 12px;
+}
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {background: var(--g3-bg); color: var(--g3-ink)}
+.stApp, .stApp button, .stApp input, .stApp textarea, .stApp select {font-family: "Funnel Sans", "Inter", sans-serif}
+.block-container {max-width: 1440px; padding: 2rem 2.5rem 4rem}
+[data-testid="stSidebar"] {background: var(--g3-surface); border-right: 1px solid var(--g3-line)}
+[data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"], [data-testid="stMetricLabel"] {color: var(--g3-ink)}
+[data-testid="stCaptionContainer"] {color: var(--g3-muted); line-height: 1.5}
+h1, h2, h3 {color: var(--g3-ink); letter-spacing: -.025em}
+h1 {font-size: 2rem !important; line-height: 1.2}
+h2 {font-size: 1.25rem !important}
+h3 {font-size: 1.05rem !important}
+.lede {color: var(--g3-muted); font-size: 1rem; line-height: 1.5; max-width: 760px}
+.brand {display: flex; align-items: center; gap: 10px; min-height: 56px; margin-bottom: 20px; font-size: 17px; font-weight: 700}
+.brand-mark {display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--g3-primary); color: white; font-size: 13px}
+[data-testid="stSidebar"] [role="radiogroup"] {gap: 4px}
+[data-testid="stSidebar"] [role="radiogroup"] label {min-height: 44px; border-radius: 8px; padding: 8px 10px}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {background: var(--g3-primary-soft); font-weight: 700}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {background: #f1f5fa}
+[data-testid="stSidebar"] [role="radiogroup"] label:focus-within {outline: 2px solid var(--g3-primary); outline-offset: 2px}
+.st-key-page_title {border-bottom: 1px solid var(--g3-line); padding-bottom: 22px; margin-bottom: 12px}
+[data-testid="stVerticalBlockBorderWrapper"] > div {background: var(--g3-surface); border: 1px solid var(--g3-line); border-radius: var(--g3-radius); padding: 24px; box-shadow: 0 2px 8px rgba(27, 54, 88, .035)}
+[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlockBorderWrapper"] > div {padding: 12px}
+[data-testid="stMetric"] {background: var(--g3-surface); border: 1px solid var(--g3-line); border-top: 3px solid #91bdf2; border-radius: var(--g3-radius); padding: 16px 18px; min-height: 100px; box-shadow: 0 2px 8px rgba(27, 54, 88, .035)}
+[data-testid="stMetricLabel"] {white-space: normal}
+[data-testid="stMetricValue"] {font-size: 1.7rem; font-weight: 650; color: var(--g3-ink)}
+[data-testid="stImage"] img {object-fit: contain; max-height: 420px; border-radius: 8px; border: 1px solid var(--g3-line)}
+.stButton button, .stDownloadButton button {min-height: 44px; border-radius: 7px; border-color: #bac6d4; background: var(--g3-surface); color: var(--g3-ink); font-weight: 600}
+.stButton button:hover, .stDownloadButton button:hover {border-color: var(--g3-primary); color: var(--g3-primary)}
+.stButton button[kind="primary"] {background: var(--g3-primary); color: white; border-color: var(--g3-primary)}
+.stButton button[kind="primary"] [data-testid="stMarkdownContainer"] {color: white}
+.stButton button[kind="primary"]:hover {background: var(--g3-primary-hover); border-color: var(--g3-primary-hover)}
+.stButton button:focus-visible, .stDownloadButton button:focus-visible {outline: 2px solid var(--g3-primary); outline-offset: 2px}
+.stButton button:disabled {opacity: .55; cursor: not-allowed}
+[data-testid="stTextInput"] [data-baseweb="input"], [data-testid="stSelectbox"] [data-baseweb="select"] > div {background: var(--g3-surface); border: 1px solid #bac6d4; border-radius: 8px; min-height: 44px}
+[data-baseweb="input"] input {color: var(--g3-ink)}
+[data-testid="stExpander"] {border: 1px solid var(--g3-line); border-radius: var(--g3-radius); background: var(--g3-surface)}
+[data-testid="stDataFrame"] {border: 1px solid var(--g3-line); border-radius: var(--g3-radius); overflow: hidden; background: var(--g3-surface)}
+hr {border-color: var(--g3-line)}
+@media (max-width: 640px) {
+  .block-container {padding: 1.25rem 1rem 3rem}
+  h1 {font-size: 1.65rem !important}
+  [data-testid="stHorizontalBlock"] {gap: 12px}
+  [data-testid="stVerticalBlockBorderWrapper"] > div {padding: 16px}
+  [data-testid="stMetric"] {min-height: 0}
+}

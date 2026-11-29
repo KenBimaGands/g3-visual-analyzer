@@ -1,0 +1,11 @@
+numpy
+scipy
+scikit-learn
+scikit-image
+opencv-python-headless
+Pillow
+openpyxl
+matplotlib
+threadpoolctl
+streamlit>=1.50
+pandas

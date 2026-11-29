@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+FINAL/g3_pipeline/outputs/
+FINAL/g3_pipeline/my_application*/

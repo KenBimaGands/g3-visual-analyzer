@@ -1,0 +1,5 @@
+# Architecture
+
+Screenshot manifest + workbook → validated canonical IDs, roles and directed navigation → corrected score cache, or source image → EXIF-aware RGB resize → palette/coverage/edges/boxes/grid → Traditional component scores → same-direction role-matched neighbors and endpoint-specific same-role references within the app → fixed-weight G3 → pair JSON/CSV. Flow mode selects target pairs only; all context comes from the complete app graph and same-app screens.
+
+`Pipeline` owns data loading, provenance checks, cached or fresh feature extraction, scoring, context evidence, and pair/flow APIs. `cli` validates arguments and exports records without replacing existing files. A future interface can call `Pipeline.pair` and `Pipeline.flow`; neither method emits an overall flow score. Alias IDs resolve to byte-identical canonical screenshots; flow sequences follow capture IDs and edges are verified separately. Global path options select input roots. Scoring modules with added explanatory comments are vendored in the package; large input datasets and research results remain external.
